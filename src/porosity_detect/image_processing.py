@@ -105,12 +105,13 @@ def draw_contours(img: np.ndarray, contours: list) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    img = load_img("Data/01_RAW/100.jpg")
+    img = load_img("Data/01_RAW/120.jpg")
     gray = gray_img(img)
     blurred = blur_img(gray)
     mask = threshold_pores(blurred)
     contours = find_contours(mask, min_area=500)
-    coururs = sorted(contours, key=cv2.contourArea)
+    for c in contours:
+        print(cv2.contourArea(c))
     result = draw_contours(img, contours)
     show_img(result)
     
